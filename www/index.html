@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Apex Rush 3D</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;touch-action:none;font-family:system-ui,sans-serif;color:#fff}
+canvas#c{position:fixed;inset:0;width:100%;height:100%}
+.ov{position:fixed;inset:0;display:none}
+#menu{display:flex;flex-direction:column;padding:10px 18px;background:linear-gradient(#0000,#000a)}
+h1{margin:0;font-size:clamp(22px,5vw,40px);font-style:italic;letter-spacing:2px;background:linear-gradient(90deg,#ff3d3d,#ffd23c);-webkit-background-clip:text;color:transparent}
+.row{display:flex;gap:10px;align-items:center}
+.panel{background:#0009;border:1px solid #fff3;border-radius:12px;padding:8px 12px;font-size:13px}
+button,select{font:inherit;color:#fff;background:#ff3d3d;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.bar{height:8px;background:#fff2;border-radius:4px;margin:3px 0 7px}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3af,#fd3)}
+#hud{pointer-events:none}#hud>*{position:absolute;text-shadow:0 2px 4px #000;font-weight:800}
+#rank{left:18px;top:10px;font-size:44px;font-style:italic;color:#ffd23c}#lap{left:18px;top:62px;font-size:20px}#time{left:18px;top:88px;font-size:16px}
+#spd{right:130px;bottom:14px;font-size:26px;display:none}#item{left:50%;top:10px;transform:translateX(-50%);width:62px;height:62px;border:3px solid #fff;border-radius:12px;background:#0008;font-size:36px;text-align:center;line-height:56px}
+#map{right:10px;top:10px;width:110px;height:110px;background:#0007;border-radius:10px}
+#msg{left:50%;top:35%;transform:translate(-50%,-50%);font-size:90px;font-style:italic;color:#ffd23c}#wrong{left:50%;top:22%;transform:translateX(-50%);font-size:26px;color:#f33;display:none}
+.t{position:fixed;display:none;width:84px;height:84px;border-radius:50%;background:#fff3;border:2px solid #fff8;font-weight:800;font-size:13px;align-items:center;justify-content:center;touch-action:none}
+#hud.on~.t{display:flex}
+#bL{left:18px;bottom:26px}#bR{left:118px;bottom:26px}#bG{right:18px;bottom:26px;background:#2c3c}#bB{right:112px;bottom:20px;background:#e335}#bD{right:18px;bottom:122px;background:#fa03}#bI{right:112px;bottom:116px;background:#c3f4}
+#mute{position:fixed;right:10px;top:128px;padding:6px 10px;z-index:5}
+#ld{background:#000;align-items:center;justify-content:center;flex-direction:column;font-size:22px}
+#end{background:#000b;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="menu" class="ov"><div class="row"><h1>APEX RUSH 3D</h1><span style="flex:1"></span><select id="trk"></select></div>
+<div style="flex:1"></div>
+<div class="row" style="align-items:flex-end"><button id="prev">◀</button>
+<div class="panel" style="flex:1;max-width:340px"><b id="cname"></b><div id="ctag" style="opacity:.7;margin-bottom:6px"></div><div id="cstat"></div>
+<label><input type="checkbox" id="flip"> Flip 180°</label> <span id="load" style="opacity:.6"></span></div>
+<button id="next">▶</button><span style="flex:1"></span><div class="panel" id="tinfo" style="max-width:240px"></div><button id="go" style="font-size:22px;padding:14px 28px;background:#2c3">RACE!</button></div></div>
+<div id="ld" class="ov"><div id="ldt">Loading…</div></div>
+<div id="hud" class="ov"><div id="rank">1st</div><div id="lap"></div><div id="time"></div><div id="item"></div><canvas id="map" width="110" height="110"></canvas><div id="spd"></div><div id="msg"></div><div id="wrong">⚠ WRONG WAY</div></div>
+<button class="t" id="bL" data-k="l">◀</button><button class="t" id="bR" data-k="r">▶</button>
+<button class="t" id="bG" data-k="gas">GAS</button><button class="t" id="bB" data-k="brk">BRAKE</button><button class="t" id="bD" data-k="hop">DRIFT</button><button class="t" id="bI" data-k="item">ITEM</button>
+<button id="mute" class="ov" style="display:block">🔊</button>
+<div id="end" class="ov"><h1>RESULTS</h1><div id="podium" class="panel" style="min-width:260px"></div><div class="row"><button id="again">Restart</button><button id="chg" style="background:#36f">Change Car</button></div></div>
+<script type="module" src="js/main.js"></script></body></html>
